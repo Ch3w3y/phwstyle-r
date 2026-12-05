@@ -7,7 +7,7 @@ reviewed on 2026-11-09 and returned with two requests, both addressed here:
   quotes, including 'Word', 'Quarto', 'Excel' and 'R Markdown'.
 * phw_colours.Rd and phw_palettes.Rd now have a \value section.
 
-The version is 0.4.0 rather than 0.1.3 because development continued on
+The version is 0.4.1 rather than 0.1.3 because development continued on
 GitHub after 0.1.2 was submitted. The changes since then are listed in
 NEWS.md. The main ones:
 
