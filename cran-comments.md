@@ -23,13 +23,22 @@ still in place.
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes
+0 errors | 0 warnings | 2 notes
+
+* New submission.
+* Installed size is 10.0Mb (doc 5.8Mb, fonts 2.1Mb). The package bundles
+  the Ubuntu font family so that outputs render the same way offline, and
+  the HTML vignette embeds those fonts so it shows in the house style
+  without an internet connection.
 
 ## Test environments
 
-* Local, R 4.6.2 on Ubuntu 24.04: R CMD check --as-cran with every
-  suggested package installed, and R CMD check with no suggested packages
-  installed (_R_CHECK_FORCE_SUGGESTS_=false). Both give Status: OK.
+* Local, R 4.3.3 (the minimum R version) on Ubuntu 24.04: R CMD check
+  --as-cran with every suggested package installed. Tests: 2806 passed,
+  0 failed. The examples with --run-donttest, the vignette and the PDF
+  manual all pass.
+* GitHub Actions: R CMD check --as-cran on ubuntu-latest (R-release), as
+  run before each release.
 * Local, R 4.3.3, 4.4.3, 4.5.3 and 4.6.0 on Linux with current packages, and
   R 4.3 to 4.5 with CRAN as it was on six dates from June 2024 to April
   2026: the test suite passes on each.
