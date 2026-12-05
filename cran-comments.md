@@ -1,16 +1,25 @@
-## Submission
+## Resubmission
 
-This is an update of phwstyle, from 0.1.2 to 0.2.0.
+This is a resubmission. phwstyle is not yet on CRAN. Version 0.1.2 was
+reviewed on 2026-11-09 and returned with two requests, both addressed here:
 
-Main changes (details in NEWS.md):
+* Software, package and API names in the Description are now in single
+  quotes, including 'Word', 'Quarto', 'Excel' and 'R Markdown'.
+* phw_colours.Rd and phw_palettes.Rd now have a \value section.
 
-* Functions that take columns accept unquoted column names, as dplyr does
-  (via tidyselect, a new import). Column names as strings still work.
-* The default colour palette is the same however many groups a chart has,
-  and a colour-blind safe palette can be switched on for a whole document.
-* Fixes for ggplot2 older than 4.0 and for older versions of gt, bslib and
-  Quarto.
+The version is 0.4.0 rather than 0.1.3 because development continued on
+GitHub after 0.1.2 was submitted. The changes since then are listed in
+NEWS.md. The main ones:
+
+* Functions that take columns accept unquoted column names (via
+  'tidyselect', a new import). Column names as strings still work.
+* Every function checks its inputs and stops with an informative message
+  instead of drawing a wrong chart or failing inside another package.
 * The minimum version of R is now 4.3.
+
+The fixes from the pre-tests of 0.1.0 and 0.1.1 (temp-directory detritus
+from the phw_datatable() example, misspelled words and file URIs) are
+still in place.
 
 ## R CMD check results
 

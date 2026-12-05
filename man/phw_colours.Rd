@@ -9,6 +9,9 @@ A named character vector of hex colours.
 \usage{
 phw_colours
 }
+\value{
+A named character vector of hex colours, one per colour name.
+}
 \description{
 A named character vector of every colour in the PHW identity, as used by
 its Communicable Disease Surveillance Centre (CDSC).
