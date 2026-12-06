@@ -9,6 +9,7 @@
 - [[codebase/plotly-attrs-traps]]
 - [[codebase/quarto-widget-sizing]]
 - [[codebase/ci-check-traps]]
+- [[codebase/cran-submission]]
 - [[codebase/ggplot2-legend-hooks]]
 - [[codebase/neighbour-paths]]
 - [[codebase/reference-pptx-build]]

@@ -15,6 +15,7 @@
 #'   in PHW's Long-Term Strategy 2023 to 2035.
 #'
 #' @format A named character vector of hex colours.
+#' @returns A named character vector of hex colours, one per colour name.
 #' @examples
 #' phw_colours["navy"]
 #' @export
@@ -146,6 +147,8 @@ phw_col <- function(..., names = TRUE) {
 #' palettes, which run from light to dark.
 #'
 #' @format A named list of character vectors.
+#' @returns A named list of palettes. Each element is a character vector of
+#'   hex colours, in the order the palette uses them.
 #' @examples
 #' names(phw_palettes)
 #' phw_palettes$main

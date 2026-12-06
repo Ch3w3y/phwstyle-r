@@ -9,6 +9,10 @@ A named list of character vectors.
 \usage{
 phw_palettes
 }
+\value{
+A named list of palettes. Each element is a character vector of
+hex colours, in the order the palette uses them.
+}
 \description{
 The palettes the package uses for discrete (qualitative), sequential and
 diverging scales.

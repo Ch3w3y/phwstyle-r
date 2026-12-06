@@ -1,3 +1,9 @@
+# phwstyle 0.4.1
+
+* Software names in the package description are in single quotes, and the
+  help pages for `phw_colours` and `phw_palettes` say what they return, as
+  CRAN asked. No code changes.
+
 # phwstyle 0.4.0
 
 This release makes every function check what it is given. Where a call
