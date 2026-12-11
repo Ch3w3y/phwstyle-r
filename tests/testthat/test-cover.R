@@ -38,7 +38,8 @@ test_that("a Word document with a title starts with a cover page", {
 
   # The title block opens the body, restyled for the cover, with the
   # organisation and team after the subtitle, then the report.
-  expect_match(doc, '<w:body><w:p><w:pPr><w:pStyle w:val="PHWCoverTitle"/>', fixed = TRUE)
+  # Pandoc 3.2 and later indent the XML.
+  expect_match(doc, '<w:body>\\s*<w:p>\\s*<w:pPr>\\s*<w:pStyle w:val="PHWCoverTitle"/>', perl = TRUE)
   # Pandoc puts each word in a run of its own, so look in the text.
   words <- docx_text(out)
   text <- c("Weekly report &amp; summary", "Week 48", "Public Health Wales", "CDSC &lt;team&gt;",

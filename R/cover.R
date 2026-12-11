@@ -37,11 +37,13 @@ docx_add_cover <- function(file, team = NULL) {
   pos <- start
   repeat {
     rest <- substr(doc, pos, nchar(doc))
-    para <- regmatches(rest, regexpr("(?s)^<w:p>.*?</w:p>", rest, perl = TRUE))
+    # Pandoc 3.2 and later indent the XML, so allow white space between
+    # paragraphs.
+    para <- regmatches(rest, regexpr("(?s)^\\s*<w:p>.*?</w:p>", rest, perl = TRUE))
     if (!length(para)) break
     style <- sub('(?s).*?<w:pStyle w:val="([^"]+)".*', "\\1", para, perl = TRUE)
     if (!style %in% names(styles)) break
-    block <- c(block, stats::setNames(para, style))
+    block <- c(block, stats::setNames(trimws(para), style))
     pos <- pos + nchar(para)
   }
   if (!length(block) || names(block)[1] != "Title") return(invisible(file))
