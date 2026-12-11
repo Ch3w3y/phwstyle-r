@@ -12,6 +12,35 @@ body { color: #212B32; }
 .phw-band-org { font-weight: 500; font-size: 0.95rem; text-align: right; }
 @media (max-width: 576px) { .phw-band-org { display: none; } .phw-band-logo img { height: 46px; } }
 
+/* Cover panel of phw_html_document(cover = TRUE): the gradient, the white
+   logo top left and the title block at the bottom, as on the PDF cover. */
+.phw-cover {
+  display: flex; flex-direction: column; justify-content: space-between;
+  box-sizing: border-box; min-height: 100vh; margin: 0 0 2rem 0; padding: 48px 6vw 26vh;
+  background-color: #2A8DAC; background-position: center; background-size: cover; background-repeat: no-repeat;
+  color: #fff;
+}
+.phw-cover-logo { align-self: flex-start; }
+.phw-cover-logo img { height: 88px; width: auto; display: block; }
+.phw-cover-text { margin-top: auto; max-width: 56rem; }
+.phw-cover h1.title { color: #fff; font-weight: 700; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.15; margin: 0 0 0.5rem 0; }
+.phw-cover .subtitle { color: #fff; font-weight: 400; font-size: clamp(1.2rem, 2.5vw, 1.6rem); margin: 0; }
+.phw-cover-org { font-weight: 500; font-size: 1.25rem; margin: 1.8rem 0 0.2rem 0; }
+.phw-cover-team, .phw-cover .author, .phw-cover .date { color: #fff; font-weight: 400; font-size: 1.05rem; margin: 0.15rem 0; }
+.phw-cover .date { margin-top: 0.6rem; }
+@media (max-width: 576px) { .phw-cover-logo img { height: 60px; } .phw-cover { padding: 28px 24px 22vh; } }
+/* rmarkdown fixes the floating contents where it would sit in the page, which
+   with a cover above it is below the window. It sticks to the top instead,
+   once the cover has scrolled away. */
+@media (min-width: 769px) {
+  .phw-cover ~ .main-container #TOC.tocify { position: sticky; top: 25px; width: 100%; max-width: 260px;
+                                              max-height: calc(100vh - 50px); }
+}
+@media print {
+  .phw-cover { min-height: 100vh; margin: 0; break-after: page; page-break-after: always;
+               -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
 #header, .quarto-title-block { margin-bottom: 1.5rem; border-bottom: 3px solid #285087; padding-bottom: 0.75rem; }
 h1.title, .quarto-title h1.title { color: #285087; font-weight: 700; font-size: 2.1rem; }
 .subtitle, .quarto-title .subtitle { color: #4C6272; font-weight: 400; }

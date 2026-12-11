@@ -10,6 +10,7 @@
 - [[codebase/quarto-widget-sizing]]
 - [[codebase/ci-check-traps]]
 - [[codebase/cran-submission]]
+- [[codebase/document-covers]]
 - [[codebase/ggplot2-legend-hooks]]
 - [[codebase/neighbour-paths]]
 - [[codebase/reference-pptx-build]]

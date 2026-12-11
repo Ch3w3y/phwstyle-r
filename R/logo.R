@@ -198,7 +198,7 @@ logo_data_uri <- function(variant = "white") {
 # An SVG that shows a PNG logo, for outputs that only take the logo as an
 # SVG file. The size comes from the PNG header.
 png_logo_svg <- function(path) {
-  size <- readBin(readBin(path, "raw", 24)[17:24], "integer", n = 2, size = 4, endian = "big")
+  size <- png_size(path)
   sprintf(paste0('<svg xmlns="http://www.w3.org/2000/svg" width="%1$d" height="%2$d" viewBox="0 0 %1$d %2$d">',
                  '<image width="%1$d" height="%2$d" href="%3$s"/></svg>'),
           size[1], size[2], base64_uri(path, "image/png"))

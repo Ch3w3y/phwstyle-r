@@ -13,6 +13,8 @@ phw_html_document(
   number_sections = FALSE,
   fig_width = 7.5,
   fig_height = 4.5,
+  cover = TRUE,
+  team = NULL,
   style_plots = TRUE,
   palette = NULL
 )
@@ -23,6 +25,8 @@ phw_word_document(
   number_sections = FALSE,
   fig_width = 6.3,
   fig_height = 3.9,
+  cover = TRUE,
+  team = NULL,
   style_plots = TRUE,
   palette = NULL
 )
@@ -55,18 +59,20 @@ a report whose sections are \verb{##} headings is numbered 1, 2, ...}
 
 \item{fig_width, fig_height}{Default figure size in inches.}
 
+\item{cover}{Start the document with the PHW cover when it has a title?
+In PDF and Word the cover is the first page; in HTML it is a panel the
+height of the window, in place of the header band. A document without
+a title has no cover.}
+
+\item{team}{Team line on the cover, under "Public Health Wales", e.g.
+\code{"Communicable Disease Surveillance Centre"}.}
+
 \item{style_plots}{Apply \code{\link[=use_phw_ggplot]{use_phw_ggplot()}} and \code{\link[=use_phw_flextable]{use_phw_flextable()}}
 while knitting?}
 
 \item{palette}{Qualitative palette for the whole document, e.g.
 \code{"accessible"}. \code{NULL} uses \code{\link[=phw_default_palette]{phw_default_palette()}}. The palette is put
 back as it was when the render finishes.}
-
-\item{cover}{Draw the full-page gradient cover when the document has a
-title?}
-
-\item{team}{Team line on the cover, e.g.
-\code{"Communicable Disease Surveillance Centre"}.}
 }
 \value{
 An R Markdown output format.
@@ -79,12 +85,13 @@ header of an \code{.Rmd} file:
 \if{html}{\out{<div class="sourceCode yaml">}}\preformatted{output: phwstyle::phw_html_document
 }\if{html}{\out{</div>}}
 \itemize{
-\item \code{phw_html_document()}: Bootstrap 5 with \code{\link[=phw_bs_theme]{phw_bs_theme()}}, the gradient
-header band with the white logo, and PHW styles for the title, headings,
-tables and captions. Works offline because the fonts are embedded.
+\item \code{phw_html_document()}: Bootstrap 5 with \code{\link[=phw_bs_theme]{phw_bs_theme()}}, a cover panel
+(or, with \code{cover = FALSE}, the gradient header band) with the white
+logo, and PHW styles for the title, headings, tables and captions. Works
+offline because the fonts are embedded.
 \item \code{phw_word_document()}: uses a reference document with Ubuntu, navy
 headings, booktabs tables, a gradient band and logo header, and a
-"Page x of y" footer.
+"Page x of y" footer, after a full-page gradient cover.
 \item \code{phw_pdf_document()}: XeLaTeX with Ubuntu, a full-page gradient cover,
 a running header band and a branded footer. Pages are A4 with PHW
 margins, in an 11pt \code{article} with links in PHW blue and

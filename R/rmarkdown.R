@@ -7,12 +7,13 @@
 #' output: phwstyle::phw_html_document
 #' ```
 #'
-#' * `phw_html_document()`: Bootstrap 5 with [phw_bs_theme()], the gradient
-#'   header band with the white logo, and PHW styles for the title, headings,
-#'   tables and captions. Works offline because the fonts are embedded.
+#' * `phw_html_document()`: Bootstrap 5 with [phw_bs_theme()], a cover panel
+#'   (or, with `cover = FALSE`, the gradient header band) with the white
+#'   logo, and PHW styles for the title, headings, tables and captions. Works
+#'   offline because the fonts are embedded.
 #' * `phw_word_document()`: uses a reference document with Ubuntu, navy
 #'   headings, booktabs tables, a gradient band and logo header, and a
-#'   "Page x of y" footer.
+#'   "Page x of y" footer, after a full-page gradient cover.
 #' * `phw_pdf_document()`: XeLaTeX with Ubuntu, a full-page gradient cover,
 #'   a running header band and a branded footer. Pages are A4 with PHW
 #'   margins, in an 11pt `article` with links in PHW blue and
@@ -62,6 +63,12 @@
 #'   In a PDF, the top heading level the document uses is numbered from 1, so
 #'   a report whose sections are `##` headings is numbered 1, 2, ...
 #' @param fig_width,fig_height Default figure size in inches.
+#' @param cover Start the document with the PHW cover when it has a title?
+#'   In PDF and Word the cover is the first page; in HTML it is a panel the
+#'   height of the window, in place of the header band. A document without
+#'   a title has no cover.
+#' @param team Team line on the cover, under "Public Health Wales", e.g.
+#'   `"Communicable Disease Surveillance Centre"`.
 #' @param style_plots Apply [use_phw_ggplot()] and [use_phw_flextable()]
 #'   while knitting?
 #' @param palette Qualitative palette for the whole document, e.g.
@@ -136,31 +143,47 @@ try_setup <- function(what, fn, expr) {
 #' @rdname phw_formats
 #' @export
 phw_html_document <- function(..., toc = TRUE, number_sections = FALSE,
-                              fig_width = 7.5, fig_height = 4.5, style_plots = TRUE,
-                              palette = NULL) {
+                              fig_width = 7.5, fig_height = 4.5, cover = TRUE, team = NULL,
+                              style_plots = TRUE, palette = NULL) {
   rlang::check_installed(c("rmarkdown", "bslib"))
   check_true_false(style_plots)
+  check_true_false(cover)
+  check_one_string(team, allow_null = TRUE)
   dots <- list(...)
   args <- format_args(list(toc = toc, toc_float = toc, number_sections = number_sections,
                            fig_width = fig_width, fig_height = fig_height,
                            dev = if (requireNamespace("ragg", quietly = TRUE)) "ragg_png" else "png"),
                       dots, fixed = "theme", base = "html_document")
   band <- tempfile(fileext = ".html")
-  writeLines(html_band(), band)
+  writeLines(html_band(), band, useBytes = TRUE)
+  script <- tempfile(fileext = ".html")
+  writeLines(if (cover) html_cover_script() else "", script)
   args$theme <- phw_bs_theme()
   args$css <- c(phw_file("css", "phw-html-document.css"), dots$css)
-  args$includes <- merge_includes(rmarkdown::includes(before_body = band), dots$includes)
+  args$includes <- merge_includes(rmarkdown::includes(before_body = band, after_body = script),
+                                  dots$includes)
   fmt <- do.call(rmarkdown::html_document, args)
+  if (cover) {
+    # Whether there is a title is known only once the document is read: a
+    # document without one keeps the band.
+    pre <- fmt$pre_processor
+    fmt$pre_processor <- function(metadata, ...) {
+      writeLines(if (has_title(metadata)) html_cover(team) else html_band(), band, useBytes = TRUE)
+      if (is.function(pre)) pre(metadata, ...)
+    }
+  }
   add_setup(fmt, style_plots, palette)
 }
 
 #' @rdname phw_formats
 #' @export
 phw_word_document <- function(..., toc = FALSE, number_sections = FALSE,
-                              fig_width = 6.3, fig_height = 3.9, style_plots = TRUE,
-                              palette = NULL) {
+                              fig_width = 6.3, fig_height = 3.9, cover = TRUE, team = NULL,
+                              style_plots = TRUE, palette = NULL) {
   rlang::check_installed("rmarkdown")
   check_true_false(style_plots)
+  check_true_false(cover)
+  check_one_string(team, allow_null = TRUE)
   args <- format_args(list(toc = toc, number_sections = number_sections,
                            fig_width = fig_width, fig_height = fig_height, fig_caption = TRUE),
                       list(...), fixed = "reference_docx", base = "word_document")
@@ -171,6 +194,7 @@ phw_word_document <- function(..., toc = FALSE, number_sections = FALSE,
   # Tells flextable that link_docx_files() adds its images and links.
   fmt$knitr$opts_chunk$is_rdocx_document <- TRUE
   fmt$post_processor <- link_docx_files(fmt$post_processor)
+  if (cover) fmt$post_processor <- add_docx_cover(fmt$post_processor, team)
   add_setup(fmt, style_plots, palette)
 }
 
@@ -213,10 +237,6 @@ merge_includes <- function(ours, theirs) {
 }
 
 #' @rdname phw_formats
-#' @param cover Draw the full-page gradient cover when the document has a
-#'   title?
-#' @param team Team line on the cover, e.g.
-#'   `"Communicable Disease Surveillance Centre"`.
 #' @export
 phw_pdf_document <- function(..., toc = FALSE, number_sections = TRUE,
                              fig_width = 6.3, fig_height = 3.9, cover = TRUE,
