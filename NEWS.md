@@ -1,3 +1,24 @@
+# phwstyle 0.5.0
+
+## Changes that may affect existing code
+
+* `phw_word_document()` and `phw_html_document()` start with a PHW cover
+  when the document has a title, as `phw_pdf_document()` already did. The
+  cover has the gradient, the white logo (when one is installed), the title,
+  subtitle, "Public Health Wales", an optional team line, the authors and
+  the date.
+  * In Word, the cover is the first page, in a section of its own with no
+    header or footer. The report starts on page 2, and the footer counts
+    the cover, as in a PDF.
+  * In HTML, the cover is a panel the height of the window, in place of the
+    header band. It prints as a page of its own. The floating table of
+    contents stays at the top of the window once the cover has scrolled
+    away.
+
+  Set `cover = FALSE` to keep the previous look. The new `team` argument
+  adds a team line, as in `phw_pdf_document()`. A document without a title
+  has no cover.
+
 # phwstyle 0.4.1
 
 * Software names in the package description are in single quotes, and the

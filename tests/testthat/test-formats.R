@@ -195,7 +195,8 @@ test_that("an HTML document renders in default and in accessible colours", {
   text <- function(f) gsub("\\s+", " ", gsub("<[^>]+>", " ", paste(readLines(f, warn = FALSE), collapse = " ")))
   html <- rmarkdown::render(rmd, output_file = "default.html", quiet = TRUE)
   expect_report_colours(text(html), "main")
-  expect_match(paste(readLines(html, warn = FALSE), collapse = " "), "phw-band", fixed = TRUE)
+  # The report has a title, so it opens with the cover.
+  expect_match(paste(readLines(html, warn = FALSE), collapse = " "), '<header class="phw-cover"', fixed = TRUE)
   withr::local_envvar(PHWSTYLE_PALETTE = "accessible")
   expect_report_colours(text(rmarkdown::render(rmd, output_file = "accessible.html", quiet = TRUE)),
                         "accessible")
