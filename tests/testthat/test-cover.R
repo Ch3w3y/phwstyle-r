@@ -148,6 +148,8 @@ test_that("in a browser, the HTML cover holds the title block above the contents
     expect_match(cover, x, fixed = TRUE)
   }
   # The cover is the first thing in the page, and pandoc's title block is gone.
+  # MathJax 2, when it loads, puts a hidden message div at the top of the body.
+  dom <- gsub('<div id="MathJax_Message"[^>]*>.*?</div>', "", dom, perl = TRUE)
   expect_match(dom, '<body[^>]*>\\s*<header class="phw-cover"', perl = TRUE)
   expect_no_match(dom, 'id="header"', fixed = TRUE)
 })
