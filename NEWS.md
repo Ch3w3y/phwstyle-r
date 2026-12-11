@@ -1,4 +1,4 @@
-# phwstyle (development version)
+# phwstyle 0.5.0
 
 ## Changes that may affect existing code
 
