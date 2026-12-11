@@ -871,6 +871,10 @@ test_that("bars from phw_flextable_bars() are pictures in the Word report", {
   docx <- rmarkdown::render(bars_rmd(dir), phw_word_document(), quiet = TRUE)
   doc <- xml2::read_xml(unz(docx, "word/document.xml"))
   embed <- xml2::xml_attr(xml2::xml_find_all(doc, "//a:blip"), "embed")
+  # officer rewrites document.xml, indented, before the cover is added; the
+  # cover must still find the title block.
+  expect_true("rIdPhwCover" %in% embed)
+  embed <- setdiff(embed, "rIdPhwCover")
   expect_length(embed, 4)
   rels <- xml2::read_xml(unz(docx, "word/_rels/document.xml.rels"))
   targets <- xml2::xml_attr(xml2::xml_find_all(rels, "//*[local-name() = 'Relationship']"), "Target",
