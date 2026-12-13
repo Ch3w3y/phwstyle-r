@@ -1,3 +1,11 @@
+# phwstyle 0.5.1
+
+* The Word cover from `phw_word_document()` is now added with pandoc 3.2
+  and later, and in documents with pictures in flextable tables (such as
+  `phw_flextable_bars()`). In both cases 0.5.0 left the title block as it
+  was, without a cover, and gave no warning. 0.5.0 was tagged but never
+  released as a package.
+
 # phwstyle 0.5.0
 
 ## Changes that may affect existing code
